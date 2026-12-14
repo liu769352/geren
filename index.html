@@ -585,7 +585,7 @@ body:has(dialog[open]) { overflow: hidden; }
             <p class="project-meta">Agent 工作流 · 规则兜底</p>
             <h3>电力巡检报告 AI 抽取流水线</h3>
             <p class="lead">批量抽取报告字段，由规则校验和分流。危急缺陷不由模型定级，信息冲突或残缺时自动转人工。</p>
-            <p>公开渠道样本自测，原始样本与判级记录不对外展示，面试可说明统计口径与流程。</p>
+            <p>公开渠道样本自测，原始样本与判级记录不对外展示，统计口径见详情。</p>
             <a class="link-line" href="#detail-inspection">查看方法与统计口径 ↗</a>
           </article>
           <article id="project-weekend">
@@ -637,20 +637,20 @@ body:has(dialog[open]) { overflow: hidden; }
           <div><dt>脱敏 Badcase</dt><dd>公开 7 条典型样本：6 条「语料有答案却答未收录」+ 1 条语料口径冲突。降阈值修复年假、交通补贴、学历；统一口径修复加班打车；余下拆为自包含文档后复测。</dd></div>
           <div><dt>固定版本回归指标（幻觉率）</dt><dd>幻觉率 12% → 6%（相对下降 50%，固定版本同口径回归）；严格幻觉 0/50。口径：无原文依据或与文档矛盾判幻觉，语料中存在却答「未收录」判错误拒答。</dd></div>
           <div><dt>代码仓库</dt><dd>工作流搭建于 Dify 云端，配置清单与评测记录已上传作品集，无独立代码仓库。</dd></div>
-          <div><dt>演示视频</dt><dd>暂无公开录屏；面试可现场演示提问、溯源与拒答三类用例。</dd></div>
+          <div><dt>演示视频</dt><dd>交互截图展示提问、溯源与拒答三类用例，见上方项目展板。</dd></div>
         </dl>
       </section>
       <section id="detail-inspection" class="project-notes" aria-labelledby="detail-inspection-title">
         <h3 id="detail-inspection-title">电力巡检报告 AI 抽取流水线</h3>
         <p>Agent 工作流先抽取结构化字段，再由规则校验。冲突或残缺的结果自动转人工，危急缺陷由人工判级。</p>
         <dl class="fact-list">
-          <div><dt>脱敏架构图</dt><dd>Dify 编排「解析 → 抽取 → 校验 → 分流」链路，规则 + AI 双路判级；危急缺陷固定由人工定级，链路图面试可画。</dd></div>
+          <div><dt>脱敏架构图</dt><dd>Dify 编排「解析 → 抽取 → 校验 → 分流」链路，规则 + AI 双路判级；危急缺陷固定由人工定级，工作流编排见上方项目展板截图。</dd></div>
           <div><dt>判级一致率</dt><dd>92%（50 份公开渠道样本自测，与人工基准同口径比对）。</dd></div>
           <div><dt>转人工率</dt><dd>30%（冲突或残缺样本一律转人工，Human-in-the-loop）。</dd></div>
           <div><dt>危急缺陷漏判份数</dt><dd>0 份（危急缺陷不由模型定级，全量人工复核）。</dd></div>
           <div><dt>统计范围、分母与判定口径</dt><dd>分母为 50 份公开渠道巡检报告，非客户数据；人工基准由本人与同学双人复核后确定，样本量有限，指标仅用于方法验证。</dd></div>
         </dl>
-        <p>原始样本与判级记录不对外展示，面试可说明统计口径与流程。</p>
+        <p>原始样本与判级记录不对外展示；统计范围、分母与判定口径见上表。</p>
       </section>
       <p class="delivery-note"><strong>企业级 AI 交付经历</strong>　业务口径拆解、规则配置、Dify / LangChain 链路编排、Python 校验接口、Docker 部署与日志排障、试运行验收。</p>
       <section id="detail-weekend" class="project-notes" aria-labelledby="detail-weekend-title">
@@ -663,12 +663,12 @@ body:has(dialog[open]) { overflow: hidden; }
         <h3 id="detail-rescue-title">智能云救援平台</h3>
         <ul><li>用户与服务商入口</li><li>车辆与服务订单</li><li>运营看板与 AI 辅助诊断</li></ul>
         <p>我的分工：单人独立全栈开发（AI 辅助编码），负责前后端、接口契约、压测与容器化部署。SpringBoot 2.7 + Vue3 + MySQL8 + Redis + Nginx + Docker，规划 92 接口 / 42 页面，一期裁剪运营后台保主链路；主链路 P95 由约 800ms 优化至约 150ms。</p>
-        <p>项目源码与 PDR 开发计划书本地归档，可面试演示；GitHub 暂无公开仓库，原腾讯云演示地址当前不可访问，暂不放置外链。</p>
+        <p>项目源码与 PDR 开发计划书本地归档，界面截图见上方项目展板；GitHub 暂无公开仓库，原腾讯云演示地址当前不可访问，暂不放置外链。</p>
       </section>
       <section id="detail-lowcode" class="project-notes" aria-labelledby="detail-lowcode-title">
         <h3 id="detail-lowcode-title">低代码业务管理应用</h3>
         <ul><li>商品门户</li><li>报名信息与统计</li><li>订单流程</li></ul>
-        <p>我的分工：独立梳理表单字段与流程口径，用低代码平台完成页面配置、数据关联与权限设置，覆盖商品上架、报名统计与订单流转三类场景。项目为本地交付版本，无公开仓库，可面试演示配置思路。</p>
+        <p>我的分工：独立梳理表单字段与流程口径，用低代码平台完成页面配置、数据关联与权限设置，覆盖商品上架、报名统计与订单流转三类场景。项目为本地交付版本，无公开仓库，实际界面见上方项目展板。</p>
       </section>
       <section id="detail-ai-skills" class="project-notes" aria-labelledby="detail-ai-skills-title">
         <h3 id="detail-ai-skills-title">AI-skills</h3>
@@ -1269,8 +1269,6 @@ body:has(dialog[open]) { overflow: hidden; }
       ['assets/campus-01-chat.png', '问答对话与安全拒答'],
       ['assets/campus-02-graph.png', '知识图谱与实体关系'],
       ['assets/campus-03-prompt.jpg', 'RAG 提示词四轮迭代'],
-      ['assets/campus-04-roles.png', '开发与审查角色规范'],
-      ['assets/campus-05-model.jpg', '核心模型与四角色审查流程'],
     ],
     'tab-inspection': [
       ['assets/inspection-01-flow.jpg', 'Dify 工作流整体编排'],
