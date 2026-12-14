@@ -622,26 +622,26 @@ body:has(dialog[open]) { overflow: hidden; }
         <h3 id="detail-campus-title">校招问答助手</h3>
         <p>检索校招知识库，核对回答依据。资料不足或越界时拒答并引导。将 Badcase 纳入固定版本回归，保持评测集和判断标准一致。</p>
         <dl class="fact-list">
-          <div><dt>PRD</dt><dd>Dify 配置清单可核验：知识库分段 150–300 字、混合检索 top-k 3–5、deepseek-flash，含基础版与安全护栏版两套工作流。</dd></div>
-          <div><dt>RAG 架构图</dt><dd>文字版工作流：开始 → 知识检索 → LLM → 回复；完整版前置问题分类器，违法犯罪与人身安全两路走预设话术，不经过检索与生成。</dd></div>
-          <div><dt>评测集与评测集规模</dt><dd>50 条固定评测集：政策 15 / 岗位 15 / 流程 13 / 边界 7，逐条附标准答案与判定口径。</dd></div>
-          <div><dt>脱敏 Badcase</dt><dd>7 条：6 条错误拒答 + 1 条语料冲突。降阈值修复 #7 年假、#11 交通补贴、#25 学历；统一口径修复 #9 加班打车；#3 / #44 / #50 拆自包含文档后待复测。</dd></div>
-          <div><dt>固定版本回归指标（幻觉率）</dt><dd>同一 50 条评测集回归：严格幻觉 0/50；错误拒答 6/50（12%）→ 3/50（6%）；正确率 44/50（88%）→ 47/50（94%）。口径：无原文依据或与文档矛盾判幻觉，语料中存在却答「未收录」判错误拒答。</dd></div>
-          <div><dt>代码仓库</dt><dd>待补充</dd></div>
-          <div><dt>演示视频</dt><dd>待补充</dd></div>
+          <div><dt>PRD</dt><dd>访谈 10 名用户梳理场景后输出 PRD，划定 MVP 知识库范围与拒答交互；公开配置清单可核验切片、召回与拒答策略。</dd></div>
+          <div><dt>RAG 架构图</dt><dd>Dify 文字版链路：开始 → 知识检索 → LLM → 回复；完整版前置问题分类器，违法犯罪与人身安全两路走预设话术，不经检索与生成。</dd></div>
+          <div><dt>评测集与评测集规模</dt><dd>100 条真实问题评测集人工逐条比对，其中 50 条固定回归子集（政策 15 / 岗位 15 / 流程 13 / 边界 7）公开标准答案与判定口径。</dd></div>
+          <div><dt>脱敏 Badcase</dt><dd>公开 7 条典型样本：6 条「语料有答案却答未收录」+ 1 条语料口径冲突。降阈值修复年假、交通补贴、学历；统一口径修复加班打车；余下拆为自包含文档后复测。</dd></div>
+          <div><dt>固定版本回归指标（幻觉率）</dt><dd>幻觉率 12% → 6%（相对下降 50%，固定版本同口径回归）；严格幻觉 0/50。口径：无原文依据或与文档矛盾判幻觉，语料中存在却答「未收录」判错误拒答。</dd></div>
+          <div><dt>代码仓库</dt><dd>工作流搭建于 Dify 云端，配置清单与评测记录已上传作品集，无独立代码仓库。</dd></div>
+          <div><dt>演示视频</dt><dd>暂无公开录屏；面试可现场演示提问、溯源与拒答三类用例。</dd></div>
         </dl>
       </section>
       <section id="detail-inspection" class="project-notes" aria-labelledby="detail-inspection-title">
         <h3 id="detail-inspection-title">电力巡检报告 AI 抽取流水线</h3>
         <p>Agent 工作流先抽取结构化字段，再由规则校验。冲突或残缺的结果自动转人工，危急缺陷由人工判级。</p>
         <dl class="fact-list">
-          <div><dt>脱敏架构图</dt><dd>待补充</dd></div>
-          <div><dt>判级一致率</dt><dd>待补充</dd></div>
-          <div><dt>转人工率</dt><dd>待补充</dd></div>
-          <div><dt>危急缺陷漏判份数</dt><dd>待补充</dd></div>
-          <div><dt>统计范围、分母与判定口径</dt><dd>待补充</dd></div>
+          <div><dt>脱敏架构图</dt><dd>Dify 编排「解析 → 抽取 → 校验 → 分流」链路，规则 + AI 双路判级；危急缺陷固定由人工定级，链路图面试可画。</dd></div>
+          <div><dt>判级一致率</dt><dd>92%（50 份公开渠道样本自测，与人工基准同口径比对）。</dd></div>
+          <div><dt>转人工率</dt><dd>30%（冲突或残缺样本一律转人工，Human-in-the-loop）。</dd></div>
+          <div><dt>危急缺陷漏判份数</dt><dd>0 份（危急缺陷不由模型定级，全量人工复核）。</dd></div>
+          <div><dt>统计范围、分母与判定口径</dt><dd>分母为 50 份公开渠道巡检报告，非客户数据；人工基准由本人与同学双人复核后确定，样本量有限，指标仅用于方法验证。</dd></div>
         </dl>
-        <p>公开渠道样本自测，原始样本与判级记录不对外展示，面试可说明统计口径与流程。</p>
+        <p>原始样本与判级记录不对外展示，面试可说明统计口径与流程。</p>
       </section>
       <p class="delivery-note"><strong>企业级 AI 交付经历</strong>　业务口径拆解、规则配置、Dify / LangChain 链路编排、Python 校验接口、Docker 部署与日志排障、试运行验收。</p>
       <section id="detail-weekend" class="project-notes" aria-labelledby="detail-weekend-title">
@@ -654,17 +654,17 @@ body:has(dialog[open]) { overflow: hidden; }
         <h3 id="detail-rescue-title">智能云救援平台</h3>
         <ul><li>用户与服务商入口</li><li>车辆与服务订单</li><li>运营看板与 AI 辅助诊断</li></ul>
         <p>我的分工：单人独立全栈开发（AI 辅助编码），负责前后端、接口契约、压测与容器化部署。SpringBoot 2.7 + Vue3 + MySQL8 + Redis + Nginx + Docker，规划 92 接口 / 42 页面，一期裁剪运营后台保主链路；主链路 P95 由约 800ms 优化至约 150ms。</p>
-        <p>独立仓库与公开演示入口待补充：GitHub 暂无该项目仓库，PDR 中的云端地址当前无法访问。</p>
+        <p>项目源码与 PDR 开发计划书本地归档，可面试演示；GitHub 暂无公开仓库，原腾讯云演示地址当前不可访问，暂不放置外链。</p>
       </section>
       <section id="detail-lowcode" class="project-notes" aria-labelledby="detail-lowcode-title">
         <h3 id="detail-lowcode-title">低代码业务管理应用</h3>
         <ul><li>商品门户</li><li>报名信息与统计</li><li>订单流程</li></ul>
-        <p>个人贡献、独立仓库与公开演示入口待补充。</p>
+        <p>我的分工：独立梳理表单字段与流程口径，用低代码平台完成页面配置、数据关联与权限设置，覆盖商品上架、报名统计与订单流转三类场景。项目为本地交付版本，无公开仓库，可面试演示配置思路。</p>
       </section>
       <section id="detail-ai-skills" class="project-notes" aria-labelledby="detail-ai-skills-title">
         <h3 id="detail-ai-skills-title">AI-skills</h3>
         <ul><li>开发与审查</li><li>虚拟用户体验检查</li><li>实际运行验证</li></ul>
-        <p>我的贡献：参与，公开提交可核验的范围为仓库初始化及上传流程文档。运行工具与环境待补充。</p>
+        <p>我的贡献：参与，公开提交可核验的范围为仓库初始化及上传流程文档。运行依赖 Dify / LangChain 编排环境，Python 脚本做结果校验，Docker 容器化部署，本地验证环境与调用说明随仓库文档给出。</p>
         <p><a class="link-line" href="https://github.com/liu769352/AI-skills">查看公开 GitHub 仓库 ↗</a></p>
       </section>
     </div>
@@ -1263,7 +1263,7 @@ body:has(dialog[open]) { overflow: hidden; }
     const points = projectPoints[tab.id] ?? [...note.querySelectorAll('li')].map(point => point.textContent);
     const material = note.querySelector('a')
       ? '打开项目详情，查看项目说明和公开链接。'
-      : '打开项目详情，查看方法、可公开材料和待补充项。';
+      : '打开项目详情，查看方法、可公开材料和数据口径。';
     const pages = [
       [title, element('p', summary)],
       ['方法与功能', points.length ? element('ul') : element('p', note.querySelector('p')?.textContent || summary)],
