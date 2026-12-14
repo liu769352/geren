@@ -622,11 +622,11 @@ body:has(dialog[open]) { overflow: hidden; }
         <h3 id="detail-campus-title">校招问答助手</h3>
         <p>检索校招知识库，核对回答依据。资料不足或越界时拒答并引导。将 Badcase 纳入固定版本回归，保持评测集和判断标准一致。</p>
         <dl class="fact-list">
-          <div><dt>PRD</dt><dd>待补充</dd></div>
-          <div><dt>RAG 架构图</dt><dd>待补充</dd></div>
-          <div><dt>评测集与评测集规模</dt><dd>待补充</dd></div>
-          <div><dt>脱敏 Badcase</dt><dd>待补充</dd></div>
-          <div><dt>固定版本回归指标（幻觉率）</dt><dd>待补充</dd></div>
+          <div><dt>PRD</dt><dd>Dify 配置清单可核验：知识库分段 150–300 字、混合检索 top-k 3–5、deepseek-flash，含基础版与安全护栏版两套工作流。</dd></div>
+          <div><dt>RAG 架构图</dt><dd>文字版工作流：开始 → 知识检索 → LLM → 回复；完整版前置问题分类器，违法犯罪与人身安全两路走预设话术，不经过检索与生成。</dd></div>
+          <div><dt>评测集与评测集规模</dt><dd>50 条固定评测集：政策 15 / 岗位 15 / 流程 13 / 边界 7，逐条附标准答案与判定口径。</dd></div>
+          <div><dt>脱敏 Badcase</dt><dd>7 条：6 条错误拒答 + 1 条语料冲突。降阈值修复 #7 年假、#11 交通补贴、#25 学历；统一口径修复 #9 加班打车；#3 / #44 / #50 拆自包含文档后待复测。</dd></div>
+          <div><dt>固定版本回归指标（幻觉率）</dt><dd>同一 50 条评测集回归：严格幻觉 0/50；错误拒答 6/50（12%）→ 3/50（6%）；正确率 44/50（88%）→ 47/50（94%）。口径：无原文依据或与文档矛盾判幻觉，语料中存在却答「未收录」判错误拒答。</dd></div>
           <div><dt>代码仓库</dt><dd>待补充</dd></div>
           <div><dt>演示视频</dt><dd>待补充</dd></div>
         </dl>
@@ -653,7 +653,8 @@ body:has(dialog[open]) { overflow: hidden; }
       <section id="detail-rescue" class="project-notes" aria-labelledby="detail-rescue-title">
         <h3 id="detail-rescue-title">智能云救援平台</h3>
         <ul><li>用户与服务商入口</li><li>车辆与服务订单</li><li>运营看板与 AI 辅助诊断</li></ul>
-        <p>我的具体分工、独立仓库与公开演示入口待补充。</p>
+        <p>我的分工：单人独立全栈开发（AI 辅助编码），负责前后端、接口契约、压测与容器化部署。SpringBoot 2.7 + Vue3 + MySQL8 + Redis + Nginx + Docker，规划 92 接口 / 42 页面，一期裁剪运营后台保主链路；主链路 P95 由约 800ms 优化至约 150ms。</p>
+        <p>独立仓库与公开演示入口待补充：GitHub 暂无该项目仓库，PDR 中的云端地址当前无法访问。</p>
       </section>
       <section id="detail-lowcode" class="project-notes" aria-labelledby="detail-lowcode-title">
         <h3 id="detail-lowcode-title">低代码业务管理应用</h3>
