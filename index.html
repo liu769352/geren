@@ -469,6 +469,15 @@ body:has(dialog[open]) { overflow: hidden; }
 .preview-page p, .preview-page ul { color: var(--ink); font-size: clamp(12px, 1.25vw, 15px); }
 .preview-page ul { margin: 0; padding-left: 1.15em; }
 .preview-page a, .project-detail a { padding: 3px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); }
+.preview-page .shot {
+  width: 100%; height: 100%; min-height: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 10px; padding: 0;
+}
+.preview-page .shot img {
+  max-width: 100%; max-height: 82%; object-fit: contain; image-rendering: auto;
+  border: 1px solid var(--line); border-radius: 10px; background: #fff;
+}
+.preview-page .shot figcaption { color: var(--muted); font-size: clamp(11px, 1.15vw, 14px); text-align: center; }
 .project-figure { --project-caption-height: 38px; }
 .preview-controls { display: flex; align-items: center; gap: 7px; }
 .preview-controls button { width: 30px; height: 30px; border: 1px solid var(--line); border-radius: 50%; background: var(--paper); }
@@ -1255,6 +1264,55 @@ body:has(dialog[open]) { overflow: hidden; }
     'tab-inspection': ['报告字段抽取与校验', '冲突或缺项时转人工', '危急缺陷由人工判级'],
   };
 
+  const projectShots = {
+    'tab-campus': [
+      ['assets/campus-01-chat.png', '问答对话与安全拒答'],
+      ['assets/campus-02-graph.png', '知识图谱与实体关系'],
+      ['assets/campus-03-prompt.jpg', 'RAG 提示词四轮迭代'],
+      ['assets/campus-04-roles.png', '开发与审查角色规范'],
+      ['assets/campus-05-model.jpg', '核心模型与四角色审查流程'],
+    ],
+    'tab-inspection': [
+      ['assets/inspection-01-flow.jpg', 'Dify 工作流整体编排'],
+      ['assets/inspection-02-nodes.png', '知识检索与 LLM 节点配置'],
+    ],
+    'tab-weekend': [
+      ['assets/weekend-01-repo.jpg', 'GitHub 仓库与 README'],
+      ['assets/weekend-02-student.png', '学生端岗位浏览与报名'],
+      ['assets/weekend-03-merchant.png', '商家工作台与报名处理'],
+      ['assets/weekend-04-admin.jpg', '管理控制台与审核'],
+    ],
+    'tab-rescue': [
+      ['assets/rescue-01-users.jpg', '用户 / 服务商双角色入口'],
+      ['assets/rescue-02-vehicle.png', '用户端车辆管理与 AI 入口'],
+      ['assets/rescue-04-admin.png', '管理端工作台'],
+      ['assets/rescue-05-dashboard.png', '数据统计看板'],
+      ['assets/rescue-07-ai.png', 'AI 智能故障诊断'],
+    ],
+    'tab-lowcode': [
+      ['assets/lowcode-01-goods.jpg', '商品门户与消费 / 库存图表'],
+      ['assets/lowcode-02-signup.png', '报名统计与信息列表'],
+      ['assets/lowcode-03-orders.jpg', '订单日志与支付记录'],
+    ],
+    'tab-ai-skills': [
+      ['assets/campus-04-roles.png', '开发与审查角色定义'],
+      ['assets/campus-05-model.jpg', '四角色审查流程设计'],
+    ],
+  };
+
+  function shotSlide(src, label, index, noteId) {
+    const slide = element('section', '', 'preview-page');
+    slide.setAttribute('aria-label', '第 ' + (index + 1) + ' 页：' + label);
+    const figure = element('figure', '', 'shot');
+    const img = document.createElement('img');
+    img.src = src;
+    img.alt = label;
+    img.loading = 'lazy';
+    figure.append(img, element('figcaption', label));
+    slide.append(figure);
+    return slide;
+  }
+
   function setPreview(tab) {
     const panel = panelFor(tab);
     const note = noteFor(tab);
@@ -1264,20 +1322,27 @@ body:has(dialog[open]) { overflow: hidden; }
     const material = note.querySelector('a')
       ? '打开项目详情，查看项目说明和公开链接。'
       : '打开项目详情，查看方法、可公开材料和数据口径。';
-    const pages = [
-      [title, element('p', summary)],
-      ['方法与功能', points.length ? element('ul') : element('p', note.querySelector('p')?.textContent || summary)],
-      ['项目详情与材料', element('p', material)],
-    ];
-    if (points.length) pages[1][1].append(...points.map(point => element('li', point)));
-    stage.replaceChildren(...pages.map(([heading, content], index) => {
+    const pages = [[title, element('p', summary)]];
+    if (points.length) {
+      const list = element('ul');
+      list.append(...points.map(point => element('li', point)));
+      pages.push(['方法与功能', list]);
+    } else {
+      pages.push(['方法与功能', element('p', note.querySelector('p')?.textContent || summary)]);
+    }
+    pages.push(['项目详情与材料', element('p', material)]);
+    const slides = pages.map(([heading, content], index) => {
       const slide = element('section', '', 'preview-page');
       slide.setAttribute('aria-label', '第 ' + (index + 1) + ' 页');
       const link = element('a', '查看详情 ↗', 'link-line');
       link.href = '#' + note.id;
       slide.append(element('h3', heading), content, link);
       return slide;
-    }));
+    });
+    const shots = projectShots[tab.id] ?? [];
+    const basePageCount = slides.length;
+    shots.forEach(([src, label], i) => slides.push(shotSlide(src, label, basePageCount + i, note.id)));
+    stage.replaceChildren(...slides);
     stage.scrollLeft = 0;
     caption.textContent = title;
     updatePreviewControls(0);
