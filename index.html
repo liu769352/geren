@@ -342,7 +342,7 @@ body:has(dialog[open]) { overflow: hidden; }
   .gallery { width: calc(100% - 12px); }
   .gallery-inner { --project-stage-height: clamp(154px, 48vw, 345px); width: calc(100% - 25px); grid-template-columns: minmax(0,1fr); gap: 22px; }
   .flow-section { --flow-stage-height: clamp(154px, 48vw, 345px); }
-  .flow-frame { width: 92%; }
+  .flow-frame { width: 100%; }
   .gallery-heading { margin-bottom: 12px; }
   .project-detail { padding-top: 17px; }
 }
@@ -487,9 +487,9 @@ body:has(dialog[open]) { overflow: hidden; }
   --flow-frame-height: calc(var(--flow-stage-height) + 2 * var(--flow-frame-padding) + 2px);
 }
 .flow-frame {
-  width: 80%;
+  width: 96%;
   margin-inline: auto;
-  height: var(--flow-frame-height);
+  height: calc(var(--flow-frame-height) * 2);
   padding: var(--flow-frame-padding);
   border: 1px solid var(--line);
   border-radius: 12px;
