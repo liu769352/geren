@@ -516,10 +516,13 @@ body:has(dialog[open]) { overflow: hidden; }
   max-width: 100%;
   max-height: 100%;
   object-fit: contain;
-  cursor: zoom-in;
+  cursor: default;
 }
+.flow-slide.active img { cursor: zoom-in; }
 .shot-viewport.flow-mode { display: block; text-align: left; }
 .shot-viewport img.flow-full { display: block; width: 100%; height: auto; margin: 0 auto; }
+.shot-viewport.flow-mode.zoomed { cursor: grab; }
+.shot-viewport.flow-mode.zoomed.dragging { cursor: grabbing; user-select: none; }
 .flow-zoom-bar { position: sticky; top: 0; z-index: 2; display: flex; justify-content: center; align-items: center; gap: 8px; padding: 6px 0 10px; background: var(--paper); }
 .flow-zoom-bar button { min-width: 34px; height: 34px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); cursor: pointer; font-size: 17px; }
 .flow-zoom-bar button:hover { background: var(--soft); }
@@ -1802,13 +1805,18 @@ body:has(dialog[open]) { overflow: hidden; }
     const flowNext = document.querySelector('#flow-next');
     const flowCount = document.querySelector('#flow-count');
     const flowTotal = flowStage.childElementCount;
+    const flowSlides = [...flowStage.children];
     let flowIndex = 0;
+    function syncActive() {
+      flowSlides.forEach((slide, i) => slide.classList.toggle('active', i === flowIndex));
+    }
     function turnFlow(index) {
       flowIndex = Math.max(0, Math.min(index, flowTotal - 1));
       flowStage.scrollTo({ left: flowStage.clientWidth * flowIndex, behavior: motion.matches ? 'instant' : 'smooth' });
       flowCount.textContent = (flowIndex + 1) + ' / ' + flowTotal;
       flowPrev.disabled = flowIndex === 0;
       flowNext.disabled = flowIndex === flowTotal - 1;
+      syncActive();
     }
     flowPrev.addEventListener('click', () => turnFlow(flowIndex - 1));
     flowNext.addEventListener('click', () => turnFlow(flowIndex + 1));
@@ -1819,6 +1827,7 @@ body:has(dialog[open]) { overflow: hidden; }
         flowCount.textContent = (flowIndex + 1) + ' / ' + flowTotal;
         flowPrev.disabled = flowIndex === 0;
         flowNext.disabled = flowIndex === flowTotal - 1;
+        syncActive();
       }
     });
     flowStage.addEventListener('keydown', event => {
@@ -1826,17 +1835,6 @@ body:has(dialog[open]) { overflow: hidden; }
       event.preventDefault();
       turnFlow(flowIndex + (event.key === 'ArrowRight' ? 1 : -1));
     });
-    let flowWheelTime = -Infinity;
-    flowStage.addEventListener('wheel', event => {
-      if (event.ctrlKey || Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
-      const destination = flowIndex + Math.sign(event.deltaY);
-      if (destination < 0 || destination >= flowTotal) return;
-      event.preventDefault();
-      const now = performance.now();
-      if (now - flowWheelTime < 450) return;
-      flowWheelTime = now;
-      turnFlow(destination);
-    }, { passive: false });
     new ResizeObserver(() => {
       if (flowStage.clientWidth) flowStage.scrollLeft = flowStage.clientWidth * flowIndex;
     }).observe(flowStage);
@@ -1874,6 +1872,7 @@ body:has(dialog[open]) { overflow: hidden; }
       const apply = () => {
         full.style.width = (scale * 100) + '%';
         label.textContent = Math.round(scale * 100) + '%';
+        dialogContent.classList.toggle('zoomed', scale > 1);
       };
       const setScale = value => {
         const prev = scale;
@@ -1894,13 +1893,35 @@ body:has(dialog[open]) { overflow: hidden; }
         event.preventDefault();
         setScale(scale + (event.deltaY < 0 ? 0.25 : -0.25));
       }, { passive: false });
+
+      let dragX = null, dragY = null, dragLeft = 0, dragTop = 0;
+      dialogContent.addEventListener('pointerdown', event => {
+        if (scale <= 1 || event.button !== 0) return;
+        if (event.target.closest('.flow-zoom-bar')) return;
+        dragX = event.clientX;
+        dragY = event.clientY;
+        dragLeft = dialogContent.scrollLeft;
+        dragTop = dialogContent.scrollTop;
+        dialogContent.classList.add('dragging');
+        dialogContent.setPointerCapture?.(event.pointerId);
+      });
+      dialogContent.addEventListener('pointermove', event => {
+        if (dragX === null) return;
+        dialogContent.scrollLeft = dragLeft - (event.clientX - dragX);
+        dialogContent.scrollTop = dragTop - (event.clientY - dragY);
+      });
+      const endDrag = () => { dragX = null; dialogContent.classList.remove('dragging'); };
+      dialogContent.addEventListener('pointerup', endDrag);
+      dialogContent.addEventListener('pointercancel', endDrag);
+
       apply();
       if (!dialog.open) dialog.showModal();
     }
 
     let flowDownX = null, flowDownY = null;
     flowStage.addEventListener('pointerdown', event => {
-      if (!event.target.closest('img')) return;
+      const img = event.target.closest('img');
+      if (!img || !img.closest('.flow-slide').classList.contains('active')) return;
       flowDownX = event.clientX;
       flowDownY = event.clientY;
     });
@@ -1910,7 +1931,7 @@ body:has(dialog[open]) { overflow: hidden; }
       flowDownX = null;
       if (moved > 8) return;
       const img = event.target.closest('img');
-      if (img) openFlow(img);
+      if (img && img.closest('.flow-slide').classList.contains('active')) openFlow(img);
     });
     flowStage.addEventListener('pointercancel', () => { flowDownX = null; });
   }
