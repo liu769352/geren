@@ -516,7 +516,9 @@ body:has(dialog[open]) { overflow: hidden; }
   max-width: 100%;
   max-height: 100%;
   object-fit: contain;
+  cursor: zoom-in;
 }
+.shot-viewport img.flow-full { display: block; width: 100%; height: auto; margin: auto; }
 .flow-controls { display: flex; justify-content: center; align-items: center; gap: 10px; margin-top: 12px; }
 .flow-controls button { width: 34px; height: 34px; border: 1px solid var(--line); border-radius: 50%; background: var(--paper); font-size: 16px; cursor: pointer; }
 .flow-controls button:hover:not(:disabled) { background: var(--soft); }
@@ -1831,6 +1833,21 @@ body:has(dialog[open]) { overflow: hidden; }
       if (flowStage.clientWidth) flowStage.scrollLeft = flowStage.clientWidth * flowIndex;
     }).observe(flowStage);
     turnFlow(0);
+
+    flowStage.querySelectorAll('img').forEach(img => {
+      img.addEventListener('click', () => {
+        if (typeof dialog.showModal !== 'function') return;
+        opener = img;
+        dialogTitle.textContent = '核心项目流程与拆解';
+        const full = document.createElement('img');
+        full.src = img.src;
+        full.alt = img.alt;
+        full.className = 'flow-full';
+        dialogContent.replaceChildren(full);
+        dialogContent.scrollTop = 0;
+        if (!dialog.open) dialog.showModal();
+      });
+    });
   }
 })();
 </script>
