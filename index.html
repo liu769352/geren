@@ -519,7 +519,8 @@ body:has(dialog[open]) { overflow: hidden; }
   cursor: default;
 }
 .flow-slide.active img { cursor: zoom-in; }
-.shot-viewport.flow-mode { display: block; text-align: left; }
+.shot-viewport.flow-mode { display: block; text-align: left; scrollbar-width: none; }
+.shot-viewport.flow-mode::-webkit-scrollbar { display: none; }
 .shot-viewport img.flow-full { display: block; width: 100%; height: auto; margin: 0 auto; }
 .shot-viewport.flow-mode.zoomed { cursor: grab; }
 .shot-viewport.flow-mode.zoomed.dragging { cursor: grabbing; user-select: none; }
